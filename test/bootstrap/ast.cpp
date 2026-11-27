@@ -74,3 +74,31 @@ TEST(rcc_ast_import_create)
     /* clean up. */
     rcc_ast_import_release(imp);
 }
+
+/**
+ * We can add an import spec atom to an import.
+ */
+TEST(rcc_ast_import_add_atom)
+{
+    rcc_ast_import* imp = nullptr;
+    rcc_ast_import_spec_atom* atom = nullptr;
+    const char* IMPORT_NAME = "Foo";
+    const char* IMPORT_SHORTHAND = "F";
+    const char* ATOM_NAME = "bar";
+
+    TEST_ASSERT(
+      0
+        == rcc_ast_import_create(
+                &imp, IMPORT_NAME, IMPORT_SHORTHAND, &ATOM_LOC));
+    TEST_ASSERT(
+      0 == create_test_import_spec_atom(&atom, ATOM_NAME));
+
+    /* add the atom. */
+    rcc_ast_import_add_atom(imp, atom);
+
+    /* verify that it was added. */
+    TEST_ASSERT(atom == imp->import_spec_head);
+
+    /* clean up. */
+    rcc_ast_import_release(imp);
+}
