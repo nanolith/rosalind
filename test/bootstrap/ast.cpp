@@ -12,6 +12,23 @@
 
 TEST_SUITE(ast);
 
+const rcc_token_details ATOM_LOC = {
+    .type = RCC_TOKEN_TYPE_IDENTIFIER,
+    .begin_index = 0,
+    .end_index = 4,
+    .begin_line = 1,
+    .end_line = 1,
+    .begin_col = 1,
+    .end_col = 5,
+    .primitive_val { .booleanv = false }
+};
+
+static int create_test_import_spec_atom(
+    rcc_ast_import_spec_atom** atom, const char* name)
+{
+    return rcc_ast_import_spec_atom_create(atom, name, &ATOM_LOC);
+}
+
 /**
  * We can create an import spec atom.
  */
@@ -19,19 +36,9 @@ TEST(rcc_ast_import_spec_atom_create)
 {
     rcc_ast_import_spec_atom* atom = nullptr;
     const char* ATOM_NAME = "foo";
-    rcc_token_details ATOM_LOC = {
-        .type = RCC_TOKEN_TYPE_IDENTIFIER,
-        .begin_index = 0,
-        .end_index = 4,
-        .begin_line = 1,
-        .end_line = 1,
-        .begin_col = 1,
-        .end_col = 5,
-        .primitive_val { .booleanv = false }
-    };
 
     TEST_ASSERT(
-      0 == rcc_ast_import_spec_atom_create(&atom, ATOM_NAME, &ATOM_LOC));
+      0 == create_test_import_spec_atom(&atom, ATOM_NAME));
 
     TEST_EXPECT(nullptr == atom->hdr.next);
     TEST_ASSERT(nullptr != atom->name);
