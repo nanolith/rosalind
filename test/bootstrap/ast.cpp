@@ -48,3 +48,28 @@ TEST(rcc_ast_import_spec_atom_create)
     /* clean up. */
     rcc_ast_import_spec_atom_release(atom);
 }
+
+/**
+ * We can create an import.
+ */
+TEST(rcc_ast_import_create)
+{
+    rcc_ast_import* imp = nullptr;
+    const char* IMPORT_NAME = "Foo";
+    const char* IMPORT_SHORTHAND = "F";
+
+    TEST_ASSERT(
+      0
+        == rcc_ast_import_create(
+                &imp, IMPORT_NAME, IMPORT_SHORTHAND, &ATOM_LOC));
+
+    TEST_EXPECT(nullptr == imp->hdr.next);
+    TEST_ASSERT(nullptr != imp->name);
+    TEST_ASSERT(nullptr != imp->shorthand);
+    TEST_EXPECT(!strcmp(IMPORT_NAME, imp->name));
+    TEST_EXPECT(!strcmp(IMPORT_SHORTHAND, imp->shorthand));
+    TEST_EXPECT(!memcmp(&ATOM_LOC, &imp->loc, sizeof(ATOM_LOC)));
+
+    /* clean up. */
+    rcc_ast_import_release(imp);
+}
