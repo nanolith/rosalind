@@ -102,3 +102,42 @@ TEST(rcc_ast_import_add_atom)
     /* clean up. */
     rcc_ast_import_release(imp);
 }
+
+/**
+ * When we add multiple import spec atoms, finalize places them in the right
+ * order.
+ */
+TEST(rcc_ast_import_finalize_atoms)
+{
+    rcc_ast_import* imp = nullptr;
+    rcc_ast_import_spec_atom* atom1 = nullptr;
+    rcc_ast_import_spec_atom* atom2 = nullptr;
+    const char* IMPORT_NAME = "Foo";
+    const char* IMPORT_SHORTHAND = "F";
+    const char* ATOM_NAME1 = "bar";
+    const char* ATOM_NAME2 = "baz";
+
+    TEST_ASSERT(
+      0
+        == rcc_ast_import_create(
+                &imp, IMPORT_NAME, IMPORT_SHORTHAND, &ATOM_LOC));
+    TEST_ASSERT(
+      0 == create_test_import_spec_atom(&atom1, ATOM_NAME1));
+    TEST_ASSERT(
+      0 == create_test_import_spec_atom(&atom2, ATOM_NAME2));
+
+    /* add the atoms. */
+    rcc_ast_import_add_atom(imp, atom1);
+    rcc_ast_import_add_atom(imp, atom2);
+
+    /* finalize the atoms. */
+    rcc_ast_import_finalize_atoms(imp);
+
+    /* verify that after finalization, they are added in the right order. */
+    TEST_ASSERT((void*)imp->import_spec_head == (void*)atom1);
+    TEST_ASSERT((void*)imp->import_spec_head->hdr.next == (void*)atom2);
+    TEST_ASSERT(nullptr == imp->import_spec_head->hdr.next->next);
+
+    /* clean up. */
+    rcc_ast_import_release(imp);
+}
