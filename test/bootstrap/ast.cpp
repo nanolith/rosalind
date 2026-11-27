@@ -69,6 +69,7 @@ TEST(rcc_ast_import_create)
     TEST_EXPECT(!strcmp(IMPORT_NAME, imp->name));
     TEST_EXPECT(!strcmp(IMPORT_SHORTHAND, imp->shorthand));
     TEST_EXPECT(!memcmp(&ATOM_LOC, &imp->loc, sizeof(ATOM_LOC)));
+    TEST_EXPECT(nullptr == imp->import_spec_head);
 
     /* clean up. */
     rcc_ast_import_release(imp);
